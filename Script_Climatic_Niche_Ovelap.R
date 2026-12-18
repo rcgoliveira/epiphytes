@@ -77,10 +77,10 @@ dev.off()
 
 over.stat <- overlap(nspecies.par, nreps = nsamples, nprob = 1e4, alpha = 0.95)
 
-over.mean <- apply(over.stat, c(1:2, 3), mean) * 100
+over.mean <- apply(over.stat, c(1:2, 4), mean) * 100
 round(over.mean, 1)
 
-over.cred <- apply(over.stat * 100, c(1:2, 3), quantile, prob = c(.025, .975), na.rm = TRUE)
+over.cred <- apply(over.stat * 100, c(1:2, 4), quantile, prob = c(.025, .975), na.rm = TRUE)
 round(over.cred[, , , 1], 1)
 round(over.cred[, , , 2], 1)
 
