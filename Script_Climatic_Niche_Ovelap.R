@@ -4,7 +4,7 @@ library(nicheROVER)
 library(raster)
 library(usdm)
 
-predictors <- stack(files)
+predictors <- stack(files) #Files - environmental data
 
 pred1  <- subset(predictors, "wc2.1_30s_bio_1")
 pred4  <- subset(predictors, "wc2.1_30s_bio_4")
