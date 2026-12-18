@@ -76,19 +76,13 @@ dev.off()
 
 
 over.stat <- overlap(nspecies.par, nreps = nsamples, nprob = 1e4, alpha = 0.95)
-
-over.mean <- apply(over.stat, c(1:2, 4), mean) * 100
+over.mean <- apply(over.stat * 100, c(1, 2), mean, na.rm = TRUE)
+over.cred <- apply(over.stat * 100, c(1, 2), quantile, prob = c(.025, .975), na.rm = TRUE)
 round(over.mean, 1)
+round(over.cred, 1)
 
-over.cred <- apply(over.stat * 100, c(1:2, 4), quantile, prob = c(.025, .975), na.rm = TRUE)
-round(over.cred[, , , 1], 1)
-round(over.cred[, , , 2], 1)
-
-tiff(filename = "nicheoverlapepifPres.tiff", width = 20, height = 15, units = "cm", res = 600, compression = "lzw")
 overlap.plot(over.stat, col = clrs, mean.cred.col = "black", equal.axis = TRUE,
              xlab = "Overlap Probability (%) -- Niche Region Size: 95%")
-dev.off()
-
 
 nspecies.size <- sapply(nspecies.par, function(spec) {
   apply(spec$Sigma, 3, niche.size, alpha = .95)
